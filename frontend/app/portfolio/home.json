@@ -1,10 +1,22 @@
 {
-  "greeting": "Hi, I'm Soleil",
-  "bio": "I'm a Computer Science student at Purdue University (Machine Intelligence and Systems Software tracks, graduating May 2027). I'm interested in intelligent physical systems, from wearables to robots, that learn from limited sensor data to adapt the support they give as people's needs and physical abilities change. Right now that means smart earrings that detect eating and estimate blood pressure, robots that carry brim-full glasses without spilling, and auditing generated robot demonstrations. Outside the lab, I build web and mobile apps with Purdue ACM SIGAPP, which I led as president in 2025–26.",
+  "greeting": "👋 I'm Soleil",
+  "bio": "I'm a Purdue CS student (class of 2027). I love to explore, be creative, and challenge myself. Right now, I am most interested in experimenting with physical intelligent systems that can adapt to people's changing needs with limited data usage.",
   "stats": [
-    { "value": "3",   "label": "Research Labs"   },
-    { "value": "5",   "label": "Research Projects" },
-    { "value": "10+", "label": "Software Projects" },
-    { "value": "30+", "label": "SIGAPP Members Led" }
+    {
+      "value": "3",
+      "label": "Research Labs"
+    },
+    {
+      "value": "5",
+      "label": "Research Projects"
+    },
+    {
+      "value": "10+",
+      "label": "Software Projects"
+    },
+    {
+      "value": "30+",
+      "label": "SIGAPP Members Led"
+    }
   ]
 }

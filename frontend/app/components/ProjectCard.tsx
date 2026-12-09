@@ -6,7 +6,7 @@ import { SmallCodeLink, SmallPrimaryLink } from "./Buttons";
 import { GitHubIcon, DevpostIcon, YouTubeIcon } from "./Icons";
 import { TagMuted } from "./Tags";
 
-export function ProjectCard({ project: p, index = 0, nav }: { project: Project; index?: number; nav?: CardNav }) {
+export function ProjectCard({ project: p, index = 0, nav, compact = false }: { project: Project; index?: number; nav?: CardNav; compact?: boolean }) {
   const tags = (
     <span className={cn.itemTags}>
       {p.tags.map((t) => <TagMuted key={t}>{t}</TagMuted>)}
@@ -23,10 +23,12 @@ export function ProjectCard({ project: p, index = 0, nav }: { project: Project; 
       summary={
         <>
           <span className={`block ${cn.cardTitle}`}>{p.title}</span>
-          {p.date && <span className={`block mb-2 ${cn.mutedText}`}>{p.date}</span>}
-          <span className={cn.itemTags}>
-            {p.tags.slice(0, 4).map((t) => <TagMuted key={t}>{t}</TagMuted>)}
-          </span>
+          {p.date && <span className={`block ${compact ? "" : "mb-2"} ${cn.mutedText}`}>{p.date}</span>}
+          {!compact && (
+            <span className={cn.itemTags}>
+              {p.tags.slice(0, 4).map((t) => <TagMuted key={t}>{t}</TagMuted>)}
+            </span>
+          )}
         </>
       }
       details={

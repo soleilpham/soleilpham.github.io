@@ -6,7 +6,8 @@ import { DetailCard } from "./DetailCard";
 import { TagMuted } from "./Tags";
 import { Flower } from "./Flower";
 
-export function ResearchCard({ item: r, index = 0, nav }: { item: Research; index?: number; nav?: CardNav }) {
+/** compact: home-page variant — title and date only; full text lives in the popup. */
+export function ResearchCard({ item: r, index = 0, nav, compact = false }: { item: Research; index?: number; nav?: CardNav; compact?: boolean }) {
   const meta = (
     <>
       <span className={`block ${cn.mutedText}`}>{r.lab} · {r.date}</span>
@@ -32,11 +33,15 @@ export function ResearchCard({ item: r, index = 0, nav }: { item: Research; inde
       summary={
         <>
           <span className={`block ${cn.cardTitle}`}>{r.title}</span>
-          <span className={`block ${cn.mutedText} mb-2`}>{r.lab} · {r.date}</span>
-          <span className="block text-sm text-slate-600 leading-relaxed mb-3">{r.summary}</span>
-          <span className={cn.itemTags}>
-            {r.tags.slice(0, 3).map((t) => <TagMuted key={t}>{t}</TagMuted>)}
-          </span>
+          <span className={`block ${cn.mutedText} ${compact ? "" : "mb-2"}`}>{r.lab} · {r.date}</span>
+          {!compact && (
+            <>
+              <span className="block text-sm text-slate-600 leading-relaxed mb-3">{r.summary}</span>
+              <span className={cn.itemTags}>
+                {r.tags.slice(0, 3).map((t) => <TagMuted key={t}>{t}</TagMuted>)}
+              </span>
+            </>
+          )}
         </>
       }
       details={

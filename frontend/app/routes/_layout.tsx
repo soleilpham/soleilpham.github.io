@@ -163,7 +163,7 @@ export default function Layout() {
         {/* Sidebar: always visible on desktop; on mobile only shown on the home page */}
         <aside
           aria-label="Profile"
-          className={`w-full lg:w-72 shrink-0 ${
+          className={`w-full lg:w-72 shrink-0 lg:mt-5 ${
             isHome ? "block" : "hidden lg:block"
           }`}
         >

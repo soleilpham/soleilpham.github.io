@@ -87,15 +87,21 @@ export function FilterBar({
         <span aria-live="polite" className="whitespace-nowrap">{count} shown</span>
         <label className="flex items-center gap-2.5 whitespace-nowrap">
           <span>Sort by</span>
-          <select
-            value={order}
-            onChange={(e) => setOrder(e.target.value as SortOrder)}
-            className="rounded-lg border border-brand-lavender/60 bg-white pl-3 pr-8 py-1.5 text-slate-700 focus:border-brand-purple focus:outline-none"
-          >
-            <option value="default">Default</option>
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-          </select>
+          {/* Custom chevron so it sits inset from the edge (the native arrow hugs the border) */}
+          <span className="relative inline-flex items-center">
+            <select
+              value={order}
+              onChange={(e) => setOrder(e.target.value as SortOrder)}
+              className="appearance-none cursor-pointer rounded-lg border border-brand-lavender/60 bg-white pl-3 pr-10 py-1.5 text-slate-700 focus:border-brand-purple focus:outline-none"
+            >
+              <option value="default">Default</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="pointer-events-none absolute right-3.5 h-4 w-4 text-slate-500">
+              <path d="M5.5 7.5 10 12l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
         </label>
       </div>
     </div>

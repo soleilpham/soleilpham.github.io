@@ -99,7 +99,7 @@ export const cn = {
   profileLinkIcon:   "text-brand-lavender group-hover:text-brand-purple transition-colors shrink-0",
 
   // ── Layout ──
-  container: "w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10",
+  container: "w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-16 xl:px-24",
   footer:    "mt-16 text-sm text-slate-400 text-center",
 
   // ── Dividers ──
