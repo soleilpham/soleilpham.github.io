@@ -61,7 +61,7 @@ export function ResearchCard({ item: r, index = 0, nav, compact = false }: { ite
             <div className="grid gap-4 mb-5">
               {r.media.map((m) => (
                 <figure key={m.src}>
-                  <Media src={m.src} alt={m.caption ?? ""} className="w-full rounded-xl border border-brand-lavender/40 overflow-hidden" />
+                  <Media src={m.src} alt={m.caption ?? ""} className="w-full rounded-xl overflow-hidden" />
                 </figure>
               ))}
             </div>
