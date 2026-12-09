@@ -5,6 +5,7 @@ import {
   ComingSoon,
   PublicationCard,
   EqualContributionNote,
+  useCardNav,
 } from "../components/ui";
 import { cn } from "../styles";
 import { publication } from "../data";
@@ -14,6 +15,7 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Publication() {
+  const nav = useCardNav(publication.items.length);
   return (
     <PageWrapper>
       <SectionHeader label="Publications" title="Research & Publications" />
@@ -27,7 +29,7 @@ export default function Publication() {
         <>
           <div className={cn.cardGrid}>
             {publication.items.map((pub, i) => (
-              <PublicationCard key={pub.title} pub={pub} index={i} />
+              <PublicationCard key={pub.title} pub={pub} index={i} nav={nav(i)} />
             ))}
           </div>
           <EqualContributionNote pubs={publication.items} />

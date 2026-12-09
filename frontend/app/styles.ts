@@ -44,9 +44,10 @@ export const cn = {
 
   // ── List items (projects, publications, blog posts) ──
   itemList:   "space-y-6",
-  cardGrid:   "columns-1 sm:columns-2 gap-5",
+  cardGrid:   "columns-1 md:columns-2 xl:columns-3 gap-4",
   itemCard:   "block bg-white border border-brand-lavender/60 rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-brand-lavender transition-all duration-200 animate-fade-up",
   itemTitle:  "font-bold text-slate-900 text-xl leading-snug mb-2",
+  cardTitle:  "font-bold text-slate-900 text-lg leading-snug mb-1",
   itemBody:   "text-base text-slate-600 leading-relaxed",
   itemTags:   "flex flex-wrap gap-2",
   itemLinks:  "flex flex-wrap gap-2 pt-4 mt-4 border-t border-brand-lavender/30",
@@ -84,12 +85,12 @@ export const cn = {
   // ── Navbar ──
   navLink:
     "relative px-3.5 py-1 text-base text-slate-600 transition-colors hover:text-brand-purple whitespace-nowrap " +
-    "after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 " +
+    "after:content-[''] after:absolute after:-bottom-1 after:left-3.5 after:right-3.5 " +
     "after:h-0.5 after:bg-brand-coral after:scale-x-0 after:origin-left " +
     "after:transition-transform after:duration-200 hover:after:scale-x-100",
   navLinkActive:
     "relative px-3.5 py-1 text-base text-brand-purple font-semibold whitespace-nowrap " +
-    "after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 " +
+    "after:content-[''] after:absolute after:-bottom-1 after:left-3.5 after:right-3.5 " +
     "after:h-0.5 after:bg-brand-coral after:scale-x-100 after:origin-left",
 
   // ── Profile sidebar ──
@@ -98,7 +99,7 @@ export const cn = {
   profileLinkIcon:   "text-brand-lavender group-hover:text-brand-purple transition-colors shrink-0",
 
   // ── Layout ──
-  container: "w-full max-w-7xl mx-auto px-4 sm:px-5 lg:px-6",
+  container: "w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10",
   footer:    "mt-16 text-sm text-slate-400 text-center",
 
   // ── Dividers ──

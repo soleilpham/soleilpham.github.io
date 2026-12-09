@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { cn } from "../styles";
 import { publicUrl } from "../utils";
 import { profile } from "../data";
+import posts from "../blog/index";
 import {
   GitHubIcon,
   LinkedInIcon,
@@ -11,14 +12,18 @@ import {
   LeetCodeIcon,
   DevpostIcon,
   LocationIcon,
+  FlowerCluster,
+  Flower,
 } from "../components/ui";
 
 const NAV_LINKS = [
   { to: "/",            label: "Home"         },
-  { to: "/projects",    label: "Projects"     },
+  { to: "/research",    label: "Research"     },
   { to: "/publication", label: "Publications" },
-  { to: "/cv",          label: "CV"          },
-  // { to: "/blog",        label: "Blog"        },
+  { to: "/projects",    label: "Projects"     },
+  { to: "/cv",          label: "CV"           },
+  // Blog tab appears automatically once app/blog/index.ts has at least one post
+  ...(posts.length > 0 ? [{ to: "/blog", label: "Blog" }] : []),
 ];
 
 const ICON_MAP: Record<string, React.ReactNode> = {
@@ -78,7 +83,7 @@ export default function Layout() {
           </NavLink>
 
           {/* Desktop nav links — hidden on mobile */}
-          <div className="hidden lg:flex items-center gap-0.5">
+          <div className="hidden lg:flex items-center gap-2">
             {NAV_LINKS.map(({ to, label }) => (
               <NavLink
                 key={to}
@@ -152,7 +157,7 @@ export default function Layout() {
         pt-20 = 80px offset from the fixed 56px navbar.
         The sidebar scrolls with the page (no independent scroller).
       */}
-      <div className={`${cn.container} pt-20 pb-10 flex flex-col lg:flex-row gap-8 lg:gap-10 items-start`}>
+      <div className={`${cn.container} relative z-10 pt-20 pb-10 flex flex-col lg:flex-row gap-8 lg:gap-10 items-start`}>
 
         {/* ── Left sidebar ── */}
         {/* Sidebar: always visible on desktop; on mobile only shown on the home page */}
@@ -175,11 +180,14 @@ export default function Layout() {
           className="flex-1 min-w-0 animate-fade-up outline-none"
         >
           <Outlet />
-          <footer className={cn.footer}>
-            © {new Date().getFullYear()} {profile.fullName}
-          </footer>
         </main>
       </div>
+
+      {/* Footer spans the full page width so it is centred on the page, not the content column */}
+      <footer className={`${cn.footer} mt-4 pb-8 flex flex-col items-center gap-2`}>
+        <FlowerCluster />
+        <span>© {new Date().getFullYear()} {profile.fullName}</span>
+      </footer>
     </div>
   );
 }
@@ -189,7 +197,10 @@ function ProfileCard() {
     <div className="bg-white border border-brand-lavender/60 rounded-2xl shadow-sm overflow-hidden">
 
       {/* Header */}
-      <div className={cn.profileCardHeader}>
+      <div className={`${cn.profileCardHeader} relative`}>
+        <Flower size={22} className="absolute top-4 left-4 opacity-70" style={{ transform: "rotate(-15deg)" }} />
+        <Flower size={14} className="absolute top-10 left-9 opacity-40" style={{ transform: "rotate(25deg)" }} />
+        <Flower size={16} className="absolute top-5 right-5 opacity-50" style={{ transform: "rotate(10deg)" }} />
         {/* fetchpriority=high: this image is always above the fold */}
         <img
           src={publicUrl(profile.photo)}

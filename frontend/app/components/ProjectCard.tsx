@@ -1,3 +1,4 @@
+import type { CardNav } from "./useCardNav";
 import { cn } from "../styles";
 import type { Project } from "../data";
 import { DetailCard } from "./DetailCard";
@@ -5,7 +6,7 @@ import { SmallCodeLink, SmallPrimaryLink } from "./Buttons";
 import { GitHubIcon, DevpostIcon, YouTubeIcon } from "./Icons";
 import { TagMuted } from "./Tags";
 
-export function ProjectCard({ project: p, index = 0 }: { project: Project; index?: number }) {
+export function ProjectCard({ project: p, index = 0, nav }: { project: Project; index?: number; nav?: CardNav }) {
   const tags = (
     <span className={cn.itemTags}>
       {p.tags.map((t) => <TagMuted key={t}>{t}</TagMuted>)}
@@ -14,15 +15,18 @@ export function ProjectCard({ project: p, index = 0 }: { project: Project; index
 
   return (
     <DetailCard
+      nav={nav}
       label={p.title}
       image={p.image}
       imageAlt={`Screenshot of ${p.title}`}
       style={{ animationDelay: `${index * 40}ms` }}
       summary={
         <>
-          <span className={`block ${cn.itemTitle}`}>{p.title}</span>
-          {p.date && <span className={`block -mt-1 mb-3 ${cn.mutedText}`}>{p.date}</span>}
-          {tags}
+          <span className={`block ${cn.cardTitle}`}>{p.title}</span>
+          {p.date && <span className={`block mb-2 ${cn.mutedText}`}>{p.date}</span>}
+          <span className={cn.itemTags}>
+            {p.tags.slice(0, 4).map((t) => <TagMuted key={t}>{t}</TagMuted>)}
+          </span>
         </>
       }
       details={

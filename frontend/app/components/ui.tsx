@@ -2,7 +2,7 @@
  * Barrel re-export — import any component from here or directly from its file.
  *
  * components/
- *   BulletList.tsx   — bulleted list with purple ▸ marker
+ *   BulletList.tsx   — bulleted list with small purple flower marker
  *   Buttons.tsx      — PrimaryButton, OutlineButton, SmallCodeLink, SmallPrimaryLink
  *   Card.tsx         — Card (optional hover variant)
  *   ComingSoon.tsx   — placeholder for in-progress sections
@@ -42,8 +42,13 @@ export {
 }                            from "./Icons";
 export { PageWrapper }       from "./PageWrapper";
 export { ProjectCard }       from "./ProjectCard";
+export { ResearchCard }      from "./ResearchCard";
 export { PublicationCard, EqualContributionNote } from "./PublicationCard";
 export { SectionHeader }     from "./SectionHeader";
 export { StatCard }          from "./StatCard";
 export { StatusBadge }       from "./StatusBadge";
 export { Tag, TagMuted, TagWhite } from "./Tags";
+export { Flower, FlowerCluster } from "./Flower";
+export { Media } from "./Media";
+export { useCardNav } from "./useCardNav";
+export type { CardNav } from "./useCardNav";

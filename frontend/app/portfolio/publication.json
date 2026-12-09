@@ -2,31 +2,10 @@
   "comingSoon": false,
   "items": [
     {
-      "title": "NAME",
-      "authors": "Soleil Pham, Ahmed Qureshi",
-      "conference": "RSS 2027",
-      "paper": "TBA",
-      "code": "TBA"
-    },
-    {
-      "title": "NAME",
-      "authors": "Chandrika Mukherjee†, Soleil Pham†, Doguhan Yeke, Habiba Farrukh, Z. Berkay Celik",
-      "conference": "S&P 2027",
-      "paper": "TBA"
-    },
-    {
-      "title": "NAME",
-      "authors": "Jang Lee, Soleil Pham, Sophia Huang, Aylen Kim, Qiuyue Xue",
-      "conference": "ACM MobiSys 2027",
-      "paper": "TBA",
-      "code": "TBA"
-    },
-    {
-      "title": "EarringBite: Automatic Eating Detection and Chewing Analysis with Smart Earrings",
-      "authors": "Feng Ye†, Soleil Pham†, Antara Durbha, Richard Li, Qiuyue Xue",
-      "conference": "ACM IMWUT 2027, Planned submission",
-      "paper": "TBA",
-      "code": "TBA"
+      "title": "DABL: Auditing Generated Robot Demonstrations When a Geometric Success Check Is Not Enough",
+      "authors": "Soleil Pham",
+      "conference": "Under review, RSS 2027 (Stage 1 extended abstract)",
+      "research": "dabl"
     }
   ]
 }

@@ -1,0 +1,133 @@
+[
+  {
+    "title": "EarringBite: Eating Detection with Smart Earrings",
+    "lab": "Snowball Lab, Purdue",
+    "advisor": "Prof. Qiuyue (Shirley) Xue",
+    "role": "Co-first author",
+    "date": "May 2026 – Present",
+    "summary": "A pair of smart earrings that notices when you're eating from motion (accelerometer) and pulse (PPG) signals at the ear, with no camera needed.",
+    "image": "research/earringbite-demo.mp4",
+    "imageAlt": "Animated replay of a real recording: audio, earring PPG and motion traces sweep by, chew marks appear, and the detector flips from Not eating to Eating",
+    "media": [
+      {
+        "src": "research/earring.jpg",
+        "caption": "The earring prototype: PPG sensor on the back of the earlobe."
+      }
+    ],
+    "bullets": [
+      "Co-developed an eating detector that fuses earring accelerometer and PPG signals: 0.964 macro-F1 across 12 participants (leave-one-participant-out) and 0.972 on foods held out from training.",
+      "Trained only on lab data, it reached 95.8% specificity over 69.9 hours of everyday wear; adding PPG cut false alarms by 26% versus motion alone.",
+      "Caught overlapping windows that inflated food-classification accuracy by about 5.6 percentage points, and showed food labels were likely confounded with timing.",
+      "Built the pipeline that syncs the two earrings' clocks via heartbeats across 21.6M sensor rows, plus a chew-counting model (R² = 0.75)."
+    ],
+    "tags": [
+      "Wearables",
+      "PPG",
+      "Machine Learning",
+      "Python"
+    ],
+    "imageFit": "contain",
+    "id": "earringbite"
+  },
+  {
+    "title": "Cuffless Blood Pressure Estimation with Smart Earrings and Rings",
+    "lab": "Snowball Lab, Purdue",
+    "advisor": "Prof. Qiuyue (Shirley) Xue",
+    "role": "Co-author",
+    "date": "Sep 2026 – Present",
+    "summary": "Can an earring and a ring track blood pressure without a cuff? I'm testing which signals actually carry blood-pressure information.",
+    "bullets": [
+      "Ported the lab's MATLAB analysis to a reproducible Python pipeline aligning earring and ring PPG with Finapres blood-pressure, ECG, and handgrip references.",
+      "In a 3-person pilot, personal models tracked blood pressure on held-out data at 6.49/3.81 mmHg (systolic/diastolic), vs. 10.74/5.42 for a no-change baseline.",
+      "Found that earring-to-ring pulse transit time carries only 1–3 ms of blood-pressure signal under about 4 ms of noise.",
+      "Designed and 3D-printed an earring clamp, now used in the pilot, so people without pierced ears can take part; helped revise the IRB protocol for a planned 15-participant study."
+    ],
+    "tags": [
+      "Wearables",
+      "Health Sensing",
+      "Python",
+      "3D Printing"
+    ],
+    "id": "ptt"
+  },
+  {
+    "title": "DABL: Auditing Generated Robot Demonstrations",
+    "lab": "Independent research, Purdue",
+    "role": "Sole author · under review, RSS 2027 (Stage 1 extended abstract)",
+    "date": "May 2026 – Dec 2026",
+    "summary": "Robot-data generators can keep demonstrations that pass a geometric success check but would fail in reality. DABL audits them without a model of the physics.",
+    "image": "research/dabl-jam.mp4",
+    "imageAlt": "Side-by-side simulation replay: the nut recorded with the payload slides down the peg at 0 N; the one recorded without it jams on the peg top at up to 168 N yet still passes the success check",
+    "bullets": [
+      "Showed in simulation that a MimicGen reimplementation keeps flawed demonstrations: with an unmodeled heavy payload, every replay passed the success check, yet only 4% inserted without jamming (86% when recorded with the payload).",
+      "Proposed DABL, a model-free audit that probes shifted targets until insertion fails on both sides, raising jam-free yield by 70 percentage points.",
+      "In pre-specified tests, policies trained on corrected data regained 52 percentage points."
+    ],
+    "tags": [
+      "Robot Learning",
+      "Simulation",
+      "MuJoCo"
+    ],
+    "imageFit": "contain",
+    "media": [
+      {
+        "src": "research/dabl-scene.jpg",
+        "caption": "Paper figure: both replays pass the geometric success check, but only one is jam-free."
+      }
+    ],
+    "id": "dabl"
+  },
+  {
+    "title": "WaRFT: Fast, Spill-Safe Transport of Near-Brim Glasses",
+    "lab": "CoRAL Lab, Purdue",
+    "advisor": "Prof. Ahmed H. Qureshi",
+    "role": "First author",
+    "date": "May 2026 – Present",
+    "summary": "Carrying a glass filled to the brim, fast, without spilling. The robot watches the water slosh after each trip and plans the next motion accordingly.",
+    "image": "research/warft-demo.mp4",
+    "imageAlt": "Illustrative simulation render: a Unitree Z1 arm carries a brim-full stemless glass of water along a planned path",
+    "media": [
+      {
+        "src": "research/warft-ur5e.mp4",
+        "caption": "Particle-based water simulation of a certified UR5e transport."
+      },
+      {
+        "src": "research/warft-teaser.jpg",
+        "caption": "How it works: transport, measure the rise, plan the next transport."
+      }
+    ],
+    "bullets": [
+      "In simulation, WaRFT spilled in at most 0.16% of transports (input shaping: 2.5–8.8%) while running 9.9–12.2% faster than conservative planning.",
+      "Ran a 31,010-run fluid-simulation campaign showing a predicted crest-to-freeboard ratio separates spills from safe motions.",
+      "Certified a simulated UR5e planner with Learn-then-Test: 11 failures in 1,200 held-out trips, bounding its failure rate at 1.5% with 95% confidence.",
+      "Measured still-water rises through a glass wall to 0.50 mm RMS with a phone camera."
+    ],
+    "tags": [
+      "Robotics",
+      "Motion Planning",
+      "Fluid Simulation",
+      "Computer Vision"
+    ],
+    "id": "warft"
+  },
+  {
+    "title": "User Awareness of AI-Enabled Threats in Extended Reality (XR)",
+    "lab": "PurSec Lab, Purdue",
+    "advisor": "Prof. Z. Berkay Celik",
+    "role": "Co-author",
+    "date": "Nov 2024 – Present",
+    "summary": "What do people think AI glasses can figure out about them and the people around them, and are they right?",
+    "bullets": [
+      "With Ph.D. student Chandrika Mukherjee, co-designed a predict–reveal–transfer survey experiment in which participants predict what AI glasses can infer and then see it, with a signal-detection analysis separating real understanding from guessing.",
+      "Built the first-person XR video stimuli (three.js, Unity, FFmpeg) and defined the four AI capabilities the study tests."
+    ],
+    "tags": [
+      "Usable Security",
+      "XR",
+      "User Study",
+      "three.js",
+      "Unity"
+    ],
+    "id": "xr"
+  }
+]

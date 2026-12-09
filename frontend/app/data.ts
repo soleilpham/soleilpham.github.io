@@ -7,6 +7,7 @@ import rawProfile     from "./portfolio/profile.json";
 import rawHome        from "./portfolio/home.json";
 import rawProjects    from "./portfolio/projects.json";
 import rawPublication from "./portfolio/publication.json";
+import rawResearch    from "./portfolio/research.json";
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
@@ -61,6 +62,28 @@ export type Publication = {
   paper?: string;
   video?: string;
   code?: string;
+  /** id of the related research project (links to /research#id) */
+  research?: string;
+};
+
+export type Media = { src: string; caption?: string };
+
+export type Research = {
+  /** Short id used in links, e.g. /research#dabl */
+  id: string;
+  title: string;
+  lab: string;
+  advisor?: string;
+  role: string;
+  date: string;
+  summary: string;
+  image?: string;
+  imageAlt?: string;
+  /** "contain" shows the whole thumbnail (no cropping) */
+  imageFit?: "cover" | "contain";
+  media?: Media[];
+  bullets: string[];
+  tags: string[];
 };
 
 export type BlogPost = {
@@ -70,6 +93,10 @@ export type BlogPost = {
   tags: string[];
   summary: string;
   content: string;
+  /** Photos shown in the post, files in /public */
+  images?: Media[];
+  /** Optional cover image for the blog list */
+  cover?: string;
 };
 
 // ─── Exports ───────────────────────────────────────────────────────────────
@@ -77,6 +104,7 @@ export type BlogPost = {
 export const profile   = rawProfile   as Profile;
 export const home      = rawHome      as { greeting: string; bio: string; stats: Stat[] };
 export const projects  = rawProjects  as Project[];
+export const research  = rawResearch  as Research[];
 const rawPub = rawPublication as { comingSoon: boolean; items: Publication[] };
 export const publication = {
   ...rawPub,

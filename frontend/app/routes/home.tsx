@@ -4,9 +4,11 @@ import {
   PageWrapper,
   ProjectCard,
   PublicationCard,
+  ResearchCard,
+  useCardNav,
 } from "../components/ui";
 import { cn } from "../styles";
-import { home, projects, publication } from "../data";
+import { home, projects, publication, research } from "../data";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -17,6 +19,10 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Home() {
   const pubs = publication.comingSoon ? [] : publication.items;
+  const featured = projects.filter((p) => p.featured);
+  const researchNav = useCardNav(research.length);
+  const pubNav = useCardNav(pubs.length);
+  const projectNav = useCardNav(featured.length);
 
   return (
     <PageWrapper>
@@ -33,14 +39,18 @@ export default function Home() {
         <p className={`mt-5 ${cn.bodyText} max-w-2xl`}>{home.bio}</p>
       </section>
 
+      <HomeSection label="Research" to="/research">
+        {research.map((r, i) => <ResearchCard key={r.title} item={r} index={i} nav={researchNav(i)} />)}
+      </HomeSection>
+
       {pubs.length > 0 && (
         <HomeSection label="Publications" to="/publication">
-          {pubs.map((pub, i) => <PublicationCard key={pub.title} pub={pub} index={i} />)}
+          {pubs.map((pub, i) => <PublicationCard key={pub.title} pub={pub} index={i} nav={pubNav(i)} />)}
         </HomeSection>
       )}
 
       <HomeSection label="Featured Projects" to="/projects">
-        {projects.filter((p) => p.featured).map((p, i) => <ProjectCard key={p.title} project={p} index={i} />)}
+        {featured.map((p, i) => <ProjectCard key={p.title} project={p} index={i} nav={projectNav(i)} />)}
       </HomeSection>
     </PageWrapper>
   );
