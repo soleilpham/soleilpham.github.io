@@ -27,7 +27,10 @@
       "Python"
     ],
     "imageFit": "contain",
-    "id": "earringbite"
+    "id": "earringbite",
+    "categories": [
+      "Wearables & Health"
+    ]
   },
   {
     "title": "Cuffless Blood Pressure Estimation with Smart Earrings and Rings",
@@ -48,7 +51,10 @@
       "Python",
       "3D Printing"
     ],
-    "id": "ptt"
+    "id": "ptt",
+    "categories": [
+      "Wearables & Health"
+    ]
   },
   {
     "title": "DABL: Auditing Generated Robot Demonstrations",
@@ -75,7 +81,10 @@
         "caption": "Paper figure: both replays pass the geometric success check, but only one is jam-free."
       }
     ],
-    "id": "dabl"
+    "id": "dabl",
+    "categories": [
+      "Robotics"
+    ]
   },
   {
     "title": "WaRFT: Fast, Spill-Safe Transport of Near-Brim Glasses",
@@ -108,7 +117,10 @@
       "Fluid Simulation",
       "Computer Vision"
     ],
-    "id": "warft"
+    "id": "warft",
+    "categories": [
+      "Robotics"
+    ]
   },
   {
     "title": "User Awareness of AI-Enabled Threats in Extended Reality (XR)",
@@ -128,6 +140,9 @@
       "three.js",
       "Unity"
     ],
-    "id": "xr"
+    "id": "xr",
+    "categories": [
+      "Security & XR"
+    ]
   }
 ]

@@ -6,6 +6,7 @@ import {
   PublicationCard,
   EqualContributionNote,
   useCardNav,
+  Masonry,
 } from "../components/ui";
 import { cn } from "../styles";
 import { publication } from "../data";
@@ -27,11 +28,11 @@ export default function Publication() {
         />
       ) : (
         <>
-          <div className={cn.cardGrid}>
+          <Masonry>
             {publication.items.map((pub, i) => (
               <PublicationCard key={pub.title} pub={pub} index={i} nav={nav(i)} />
             ))}
-          </div>
+          </Masonry>
           <EqualContributionNote pubs={publication.items} />
         </>
       )}

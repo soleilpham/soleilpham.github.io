@@ -35,6 +35,8 @@ export type Stat = {
 
 export type Project = {
   title: string;
+  /** Filter chips on the Projects page, e.g. ["AI/ML", "Hackathon"] */
+  categories?: string[];
   /** Start – end, e.g. "Sep 2024 – Present" */
   date?: string;
   /** Shown in "Featured Projects" on the home page */
@@ -84,6 +86,8 @@ export type Research = {
   media?: Media[];
   bullets: string[];
   tags: string[];
+  /** Filter chips on the Research page */
+  categories?: string[];
 };
 
 export type BlogPost = {

@@ -6,6 +6,7 @@ import {
   PublicationCard,
   ResearchCard,
   useCardNav,
+  Masonry,
 } from "../components/ui";
 import { cn } from "../styles";
 import { home, projects, publication, research } from "../data";
@@ -65,7 +66,7 @@ function HomeSection({ label, to, children }: { label: string; to: string; child
           View all →
         </Link>
       </div>
-      <div className={cn.cardGrid}>{children}</div>
+      <Masonry>{children}</Masonry>
     </section>
   );
 }
