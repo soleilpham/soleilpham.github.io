@@ -1,7 +1,7 @@
 /**
  * Typed data layer — imports from app/portfolio/ and re-exports with types.
  * To update website content, edit the corresponding file in app/portfolio/.
- * To add blog posts, see app/blog/index.ts.
+ * Blog posts are written with /blog-maker (see app/blog/).
  */
 import rawProfile     from "./portfolio/profile.json";
 import rawHome        from "./portfolio/home.json";
@@ -90,18 +90,8 @@ export type Research = {
   categories?: string[];
 };
 
-export type BlogPost = {
-  slug: string;
-  title: string;
-  date: string;
-  tags: string[];
-  summary: string;
-  content: string;
-  /** Photos shown in the post, files in /public */
-  images?: Media[];
-  /** Optional cover image for the blog list */
-  cover?: string;
-};
+// Blog types live in app/blog/types.ts
+export type { BlogPost } from "./blog/types";
 
 // ─── Exports ───────────────────────────────────────────────────────────────
 

@@ -1,0 +1,6 @@
+[
+  { "id": "research", "label": "Research", "description": "Notes from the lab" },
+  { "id": "projects", "label": "Projects", "description": "Things I'm building" },
+  { "id": "life", "label": "Life", "description": "Purdue, people, and everyday moments" },
+  { "id": "travel", "label": "Travel", "description": "Places I've been" }
+]

@@ -281,3 +281,25 @@ body {
   .detail-card:hover { transform: none; }
   .detail-dialog[open] { animation: none; }
 }
+
+/* ─── Blog rich text (shared by the post page and the editor) ─────────────── */
+.rich { color: #334155; font-size: 1.125rem; line-height: 1.8; }
+.rich > * + * { margin-top: 1.1em; }
+.rich h2 { font-size: 1.6rem; font-weight: 800; color: #0f172a; line-height: 1.25; letter-spacing: -0.01em; margin-top: 1.8em; }
+.rich h3 { font-size: 1.25rem; font-weight: 700; color: #0f172a; line-height: 1.35; margin-top: 1.5em; }
+.rich strong { font-weight: 700; color: #1e293b; }
+.rich u { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.rich a { color: #5B5F97; font-weight: 600; text-decoration: underline; text-decoration-color: #B8B8D1; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.rich a:hover { color: #FF6B6C; text-decoration-color: currentColor; }
+.rich ul { list-style: none; padding-left: 1.6em; }
+.rich ul > li { position: relative; }
+.rich ul > li::before { content: ""; position: absolute; left: -1.45em; top: 0.62em; width: 0.8em; height: 0.8em; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='%235F63B5'><circle cx='50.0' cy='26.0' r='22'/><circle cx='72.8' cy='42.6' r='22'/><circle cx='64.1' cy='69.4' r='22'/><circle cx='35.9' cy='69.4' r='22'/><circle cx='27.2' cy='42.6' r='22'/><circle cx='50' cy='50' r='24'/></g><circle cx='50' cy='50' r='9' fill='%23fff'/></svg>") center / contain no-repeat; }
+.rich ol { list-style: decimal; padding-left: 1.4em; }
+.rich li + li { margin-top: 0.35em; }
+.rich ol > li::marker { color: #5B5F97; font-weight: 700; }
+.rich li > p { margin: 0; }
+.rich blockquote { border-left: 3px solid #FFC145; padding-left: 1.1em; color: #475569; font-style: italic; }
+.rich sup.cite { font-size: 0.7em; line-height: 0; margin-left: 0.1em; }
+.rich sup.cite a { text-decoration: none; font-weight: 700; }
+.rich p:empty::before { content: "\200b"; }
+.rich mark { background: rgb(255 193 69 / 0.45); color: inherit; border-radius: 0.2em; padding: 0 0.12em; }

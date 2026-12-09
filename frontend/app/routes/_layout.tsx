@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { cn } from "../styles";
 import { publicUrl } from "../utils";
 import { profile } from "../data";
-import posts from "../blog/index";
+import posts from "../blog";
 import {
   GitHubIcon,
   LinkedInIcon,
@@ -16,14 +16,16 @@ import {
   Flower,
 } from "../components/ui";
 
+const SHOW_BLOG = false;
+
 const NAV_LINKS = [
   { to: "/",            label: "Home"         },
   { to: "/research",    label: "Research"     },
   { to: "/publication", label: "Publications" },
   { to: "/projects",    label: "Projects"     },
   { to: "/cv",          label: "CV"           },
-  // Blog tab appears automatically once app/blog/index.ts has at least one post
-  ...(posts.length > 0 ? [{ to: "/blog", label: "Blog" }] : []),
+  // Blog is hidden for now (the /blog pages still work by URL). Set SHOW_BLOG to true to add the tab.
+  ...(SHOW_BLOG && posts.length > 0 ? [{ to: "/blog", label: "Blog" }] : []),
 ];
 
 const ICON_MAP: Record<string, React.ReactNode> = {
@@ -41,6 +43,8 @@ export default function Layout() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const isHome = location.pathname === "/";
+  // The blog has its own full-width, editorial layout (no profile sidebar).
+  const isBlog = location.pathname === "/blog" || location.pathname.startsWith("/blog/");
 
   // Close menu whenever the route changes
   const closeMenu = () => setMenuOpen(false);
@@ -161,16 +165,18 @@ export default function Layout() {
 
         {/* ── Left sidebar ── */}
         {/* Sidebar: always visible on desktop; on mobile only shown on the home page */}
-        <aside
-          aria-label="Profile"
-          className={`w-full lg:w-72 shrink-0 lg:mt-5 ${
-            isHome ? "block" : "hidden lg:block"
-          }`}
-        >
-          <div className="animate-slide-left">
-            <ProfileCard />
-          </div>
-        </aside>
+        {!isBlog && (
+          <aside
+            aria-label="Profile"
+            className={`w-full lg:w-72 shrink-0 lg:mt-5 ${
+              isHome ? "block" : "hidden lg:block"
+            }`}
+          >
+            <div className="animate-slide-left">
+              <ProfileCard />
+            </div>
+          </aside>
+        )}
 
         {/* ── Main content — fades in on route change ── */}
         <main

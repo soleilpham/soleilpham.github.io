@@ -10,4 +10,6 @@ export default [
     route("blog",        "routes/blog.tsx"),
     route("blog/:slug",  "routes/blog.$slug.tsx"),
   ]),
+  // Full-width editor, outside the profile layout. Not linked from the site.
+  route("blog-maker", "routes/blog-maker.tsx"),
 ] satisfies RouteConfig;
